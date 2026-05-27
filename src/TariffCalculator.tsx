@@ -198,21 +198,31 @@ function TariffCard({ card, months, featured }: { card: CardData; months: number
         </div>
 
         {(displayTotal !== null || bonus) && (
-          <div style={{ marginTop: 10, paddingTop: 10, borderTop: '1px solid rgba(255,255,255,0.06)' }}>
+          <div style={{ marginTop: 12 }}>
             {displayTotal !== null && (
-              <>
-                {strikeTotal !== null && (
-                  <p style={{ margin: '0 0 2px', fontSize: 11, color: 'rgba(255,255,255,0.22)', textDecoration: 'line-through' }}>
-                    {fmt(strikeTotal)} грн за {months} міс.
-                  </p>
-                )}
-                <p style={{ margin: 0, fontSize: 12, color: 'rgba(255,255,255,0.45)' }}>
-                  Разом: <span style={{ color: 'rgba(255,255,255,0.8)', fontWeight: 700 }}>{fmt(displayTotal)} грн</span>
+              <div style={{
+                background: featured ? 'rgba(227,32,14,0.1)' : 'rgba(255,255,255,0.05)',
+                border: featured ? '1px solid rgba(227,32,14,0.2)' : '1px solid rgba(255,255,255,0.07)',
+                borderRadius: 12, padding: '10px 14px',
+              }}>
+                <p style={{ margin: '0 0 3px', fontSize: 10, fontWeight: 600, color: 'rgba(255,255,255,0.35)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
+                  Разом за {months} міс.
                 </p>
-              </>
+                <div style={{ display: 'flex', alignItems: 'baseline', gap: 6 }}>
+                  {strikeTotal !== null && (
+                    <span style={{ fontSize: 12, color: 'rgba(255,255,255,0.2)', textDecoration: 'line-through' }}>
+                      {fmt(strikeTotal)}
+                    </span>
+                  )}
+                  <span style={{ fontSize: 22, fontWeight: 800, color: '#fff', lineHeight: 1 }}>
+                    {fmt(displayTotal)}
+                  </span>
+                  <span style={{ fontSize: 12, color: 'rgba(255,255,255,0.4)', fontWeight: 600 }}>грн</span>
+                </div>
+              </div>
             )}
             {bonus && (
-              <p style={{ margin: displayTotal ? '5px 0 0' : 0, fontSize: 11, fontWeight: 700, color: '#e3200e' }}>
+              <p style={{ margin: '8px 0 0', fontSize: 11, fontWeight: 700, color: '#e3200e' }}>
                 +{bonus} {bonus === 1 ? 'місяць' : 'місяці'} у подарунок
               </p>
             )}
