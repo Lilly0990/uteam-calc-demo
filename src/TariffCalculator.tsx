@@ -149,7 +149,7 @@ function TariffCard({ card, months, featured }: { card: CardData; months: number
       transition={{ duration: 0.2 }}
       style={{
         flex: '0 0 auto',
-        width: 228,
+        width: 245,
         borderRadius: 22,
         overflow: 'hidden',
         display: 'flex',
@@ -175,7 +175,7 @@ function TariffCard({ card, months, featured }: { card: CardData; months: number
 
       {/* Header */}
       <div style={{ padding: featured ? '20px 22px 16px' : '22px 22px 16px' }}>
-        <h3 style={{ margin: '0 0 10px', fontSize: 26, fontWeight: 800, color: '#fff', letterSpacing: '-0.5px', lineHeight: 1.1 }}>
+        <h3 style={{ margin: '0 0 10px', fontSize: 21, fontWeight: 800, color: '#fff', letterSpacing: '-0.3px', lineHeight: 1.1, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
           {card.nazva}
         </h3>
         <p style={{ margin: 0, fontSize: 17, fontWeight: 800, color: '#e3200e', letterSpacing: '-0.2px' }}>
