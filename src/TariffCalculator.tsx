@@ -67,7 +67,7 @@ function CityDropdown({ cities, city, onSelect }: { cities: string[]; city: stri
   const filtered = cities.filter(c => c.toLowerCase().includes(search.toLowerCase()))
 
   return (
-    <div ref={ref} style={{ position: 'relative', minWidth: 250 }}>
+    <div ref={ref} style={{ position: 'relative', width: 260, flexShrink: 0 }}>
       <button
         type="button"
         onClick={() => setOpen(v => !v)}
